@@ -1,4 +1,4 @@
-# CSS Selector Diner
+# Jeux CSS Selector Diner
 
 A small browser game for practicing CSS selectors: type a selector into the editor, serve the right plates on the table, and move on to the next level.
 
