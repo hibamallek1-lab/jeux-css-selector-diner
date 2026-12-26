@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Selector Diner — Learn CSS Selectors</title>
+  <meta name="description" content="A tiny diner where you learn CSS selectors by serving the right plates. Practice element, class, id, combinator, pseudo-class and attribute selectors." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23f6ead8'/%3E%3Ccircle cx='24' cy='24' r='16' fill='none' stroke='%23d9c7a7' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%23e23d28'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#f6ead8" />
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="#d9c7a7" stroke-width="2.5" />
+        <circle cx="24" cy="24" r="10.5" fill="#fff8ec" />
+        <circle cx="24" cy="24" r="6" fill="#e23d28" />
+        <circle cx="21.8" cy="21.8" r="1.8" fill="#ffb3a4" />
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">CSS Selector Diner</span>
+        <span class="brand-sub">feast on selectors</span>
+      </div>
+    </div>
+
+    <div class="progress">
+      <span class="progress-label" id="progress-label">Level 1 of 26 · 0 solved</span>
+      <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-levels" type="button">Levels</button>
+      <button class="btn ghost" id="btn-howto" type="button">How to play</button>
+    </div>
+  </header>
+  <div class="marquee" aria-hidden="true"></div>
+
+  <main class="layout">
+    <section class="play" aria-label="Game">
+      <div class="level-card">
+        <div class="level-meta">
+          <span class="chip" id="level-chip">Level 1 / 26</span>
+          <span class="level-name" id="level-name">Element selector</span>
+        </div>
+        <h2 class="task" id="task">Select all the plates on the table.</h2>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="scene-wrap">
+        <div class="scene" id="scene" aria-label="The table"></div>
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="hover-bar" id="hover-bar">
+        <span class="hover-label">Hover an item</span>
+        <code class="hover-code" id="hover-code">to see its HTML markup</code>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="Editor and help">
+      <section class="panel">
+        <header class="panel-head">
+          <span class="panel-title"><i class="dot dot-red"></i>style.css</span>
+          <button class="link-btn" id="btn-hint" type="button" aria-expanded="false" aria-controls="hint-box">Stuck?</button>
+        </header>
+
+        <div class="editor-row">
+          <span class="line-no" aria-hidden="true">1</span>
+          <input
+            id="selector-input"
+            class="selector-input"
+            type="text"
+            placeholder="type a selector…"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="CSS selector"
+          />
+          <button class="btn small primary" id="btn-check" type="button">Check</button>
+        </div>
+
+        <div class="rule-preview" aria-hidden="true">
+          <span class="line-no">2</span>
+          <code class="rule-code"><span class="rule-sel placeholder" id="rule-sel">selector</span> {</code>
+        </div>
+        <div class="rule-preview" aria-hidden="true">
+          <span class="line-no"></span>
+          <code class="rule-code rule-body">  /* declarations would go here */</code>
+        </div>
+        <div class="rule-preview" aria-hidden="true">
+          <span class="line-no"></span>
+          <code class="rule-code">}</code>
+        </div>
+
+        <p class="editor-hint">Press <kbd>Enter</kbd> to check your answer. Wrong picks show red, missed items show dashed green.</p>
+
+        <div class="hint-box" id="hint-box" hidden>
+          <p id="hint-text"></p>
+          <p class="solution-line" id="solution-line" hidden>Solution: <code id="solution-code"></code></p>
+          <div class="hint-actions">
+            <button class="btn small ghost" id="btn-reveal" type="button">Reveal solution</button>
+            <button class="btn small ghost" id="btn-use-solution" type="button" hidden>Put it in the editor</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-head">
+          <span class="panel-title"><i class="dot dot-sand"></i>table.html</span>
+          <span class="panel-note">current table markup</span>
+        </header>
+        <pre class="html-viewer" id="html-viewer" aria-label="HTML of the current table"></pre>
+      </section>
+
+      <section class="panel">
+        <header class="panel-head">
+          <span class="panel-title"><i class="dot dot-green"></i>Selector cheat sheet</span>
+          <span class="panel-note">click to try</span>
+        </header>
+        <div class="cheat" id="cheat-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>A little practice game built with plain HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <!-- Welcome / how to play -->
+  <div class="modal-backdrop" id="welcome-modal" hidden>
+    <div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <p class="modal-kicker">Welcome to the diner</p>
+      <h2 id="welcome-title">No worries — you've got this!</h2>
+      <p>You're about to learn <strong>CSS selectors</strong>. A selector is how CSS picks which HTML elements to style.</p>
+      <div class="code-demo" aria-label="Example CSS rule">
+        <div><span class="t-tag">p</span> <span class="t-punct">{</span></div>
+        <div class="indent"><span class="t-attr">margin-bottom</span><span class="t-punct">:</span> <span class="t-val">12px</span><span class="t-punct">;</span></div>
+        <div><span class="t-punct">}</span></div>
+      </div>
+      <p class="demo-caption">Here <code>p</code> is the selector: it picks every <code>&lt;p&gt;</code> element, and the declarations inside <code>{ }</code> get applied to it.</p>
+      <ol class="howto-list">
+        <li><strong>Read the task</strong> above the table — it tells you which items to select.</li>
+        <li><strong>Type a selector</strong> in the <code>style.css</code> editor. Matches light up on the table as you type.</li>
+        <li><strong>Hover any item</strong> to peek at its HTML markup.</li>
+        <li><strong>Press Enter</strong> to serve your answer. Get it right and the next level unlocks.</li>
+      </ol>
+      <p class="demo-caption">Forgot a selector? Open the <strong>cheat sheet</strong> on the right or hit <strong>Stuck?</strong> for a hint. Your progress is saved in this browser.</p>
+      <div class="modal-actions">
+        <button class="btn primary" id="btn-welcome-close" type="button">Let's eat!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level picker -->
+  <div class="modal-backdrop" id="levels-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">Menu</p>
+          <h2 id="levels-title" class="modal-title">Choose a level</h2>
+        </div>
+        <span class="levels-summary" id="levels-summary">0 of 26 levels solved</span>
+      </div>
+      <div class="levels-grid" id="levels-grid"></div>
+      <div class="modal-actions spread">
+        <button class="btn ghost danger" id="btn-reset" type="button">Reset progress</button>
+        <button class="btn primary" id="btn-close-levels" type="button">Back to the diner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finish -->
+  <div class="modal-backdrop" id="finish-modal" hidden>
+    <div class="modal welcome finish" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+      <div class="finish-plate" aria-hidden="true"></div>
+      <p class="modal-kicker">Order complete</p>
+      <h2 id="finish-title">You cleared the whole menu!</h2>
+      <p>You solved every level — element, class, id, combinator, pseudo-class and attribute selectors are now on your plate.</p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="btn-finish-close" type="button">Keep hanging out</button>
+        <button class="btn primary" id="btn-play-again" type="button">Play again from level 1</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
